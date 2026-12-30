@@ -175,7 +175,10 @@ class ConfigController {
         this.#view.updateConfigUrl(link, preset);
         return preset;
       default:
-        break;
+        this.#model.setPreset('DEFAULT');
+        link.searchParams.set('p', 'DEFAULT');
+        this.#view.updateConfigUrl(link, 'DEFAULT');
+        return 'DEFAULT';
     }
   }
 
