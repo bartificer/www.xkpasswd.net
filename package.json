@@ -50,5 +50,10 @@
     "watch": "webpack --watch",
     "start": "webpack serve --open",
     "build": "webpack --config webpack.config.mjs --color"
+  },
+  "allowScripts": {
+    "vue-demi@0.14.10": true,
+    "fsevents@2.3.3": true,
+    "puppeteer@23.11.1": true
   }
 }
