@@ -90,6 +90,9 @@ const XKP = {
   },
 };
 
+// Export the XKP object to make it available globally if the environment is not production. This allows for easier debugging and testing during development.
+if (process.env.NODE_ENV !== 'production') window.XKP = XKP;
+
 /**
  * JQuery Document ready setup
  */
