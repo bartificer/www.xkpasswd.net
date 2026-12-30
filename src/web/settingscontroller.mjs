@@ -64,6 +64,12 @@ class SettingsController {
   saveSettings = (settings) => {
     log.trace(`controller saveSettings: ${JSON.stringify(settings)}`);
 
+    // Handle dictionary/language selection
+    if (settings.dict) {
+      this.#model.setDictionary(settings.dict);
+      delete settings.dict;
+    }
+
     // convert characters back to numbers
     settings.padding_digits_before = parseInt(settings.padding_digits_before);
     settings.padding_digits_after = parseInt(settings.padding_digits_after);
